@@ -1152,6 +1152,46 @@
   @media(max-width:1100px){.an-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){.an-filters{grid-template-columns:1fr}}
 
+  /* ===== Cross Docking: Comparativo de Prazos (versão anterior x atual) ===== */
+  .cmp-summary{display:flex;flex-direction:column;gap:8px}
+  .cmp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 14px;border:1px solid #eef2f7;border-radius:12px;background:#fff}
+  .cmp-row-highlight{background:#f8fafc;border-color:#dbeafe}
+  .cmp-row-label{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.05em;color:#475569}
+  .cmp-row-label small{display:block;font-size:10px;font-weight:650;color:#94a3b8;text-transform:none;letter-spacing:0;margin-top:3px}
+  .cmp-row-value{font-size:20px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp-row-value small{font-size:10px;font-weight:700;color:#64748b;margin-left:5px}
+  .cmp-kpi-grid{margin-bottom:16px}
+  .log-kpi.cmp-kpi{cursor:pointer;transition:transform .16s,box-shadow .16s;background:#fff;border:1px solid var(--app-line);border-top-width:3px;border-radius:14px;padding:14px 16px;box-shadow:var(--app-shadow);display:flex;flex-direction:column;text-align:left;font:inherit}
+  .log-kpi.cmp-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}
+  .log-kpi.cmp-kpi.ativo{box-shadow:0 0 0 2px #2563eb inset,0 8px 20px rgba(15,23,42,.12);background:#f8fafc}
+  .log-kpi.cmp-kpi-melhor{border-top-color:#22c55e}
+  .log-kpi.cmp-kpi-pior{border-top-color:#ef4444}
+  .log-kpi.cmp-kpi-estavel{border-top-color:#94a3b8}
+  .log-kpi.cmp-kpi .log-kpi-value{font-size:27px;margin:6px 0 3px}
+  .log-kpi.cmp-kpi-melhor .log-kpi-value{color:#15803d}
+  .log-kpi.cmp-kpi-pior .log-kpi-value{color:#b91c1c}
+  .log-kpi.cmp-kpi-estavel .log-kpi-value{color:#475569}
+  .cmp-delta{font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .cmp-delta.good{background:#dcfce7;color:#15803d}
+  .cmp-delta.bad{background:#fee2e2;color:#b91c1c}
+  .cmp-delta.neutral{background:#f1f5f9;color:#64748b}
+  .cmp-table{min-width:980px}
+  .cmp-num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
+  .cmp-table th[data-cmp-sort]{cursor:pointer;user-select:none}
+  .cmp-table th[data-cmp-sort]:hover{background:#bdcce0}
+  .cmp-sort-ind{display:inline-block;margin-left:5px;font-size:10px;color:#64748b}
+  .cmp-table th.sorted .cmp-sort-ind{color:#1d4ed8;font-size:12px}
+  .cmp-filter-panel .an-filters{margin-top:0;padding-top:0;border-top:0}
+  /* Logo e nome do fornecedor alinhados verticalmente na coluna inicial */
+  .cmp-fornecedor{display:flex;align-items:center;gap:10px;min-width:250px;max-width:360px;text-align:left}
+  .cmp-fornecedor-logo{flex:0 0 80px;width:80px;height:30px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+  .cmp-fornecedor-logo img{max-width:80px;max-height:26px;object-fit:contain}
+  .cmp-fornecedor-iniciais{font-size:10px;font-weight:900;color:#94a3b8;letter-spacing:.04em}
+  .cmp-fornecedor-nome{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;line-height:1.2}
+  .cmp-fornecedor-nome b{font-size:11px;font-weight:850;color:#1e293b;text-transform:uppercase;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cmp-fornecedor-nome small{display:block;font-size:9.5px;font-weight:650;color:#94a3b8;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:620px){.cmp-row{grid-template-columns:minmax(0,1fr) auto}.cmp-delta{grid-column:1/-1;justify-self:start}}
+
   /* ===== Cross Docking: edição protegida de níveis de corte ===== */
   .cxd-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:11px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
   .cxd-toolbar-note{font-size:11px;color:#64748b;font-weight:650}
@@ -1857,6 +1897,7 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
       <button class="cxd-subtab active" type="button" data-cxd-tab="geral" role="tab" aria-selected="true">Visão Geral</button>
       <button class="cxd-subtab" type="button" data-cxd-tab="logistico" role="tab" aria-selected="false">Desempenho Logístico</button>
       <button class="cxd-subtab" type="button" data-cxd-tab="analise" role="tab" aria-selected="false">Análise OC</button>
+      <button class="cxd-subtab" type="button" data-cxd-tab="comparativo" role="tab" aria-selected="false">Comparativo de Prazos</button>
       <button class="cxd-subtab" type="button" data-cxd-tab="regras" role="tab" aria-selected="false">Configura&ccedil;&atilde;o de Prazos</button>
     </div>
     <div class="cxd-subpanel active" id="cxd-panel-geral" role="tabpanel">
@@ -1994,6 +2035,113 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
             </label>
             <button id="anPrev" type="button">&larr; Anterior</button>
             <button id="anNext" type="button">Pr&oacute;xima &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cxd-subpanel" id="cxd-panel-comparativo" role="tabpanel">
+      <div class="log-hero">
+        <div class="log-hero-copy">
+          <div class="log-eyebrow">Logística &bull; Comparativo de Versões</div>
+          <h2>Comparativo de Prazos</h2>
+          <p>Prazo m&eacute;dio em dias &uacute;teis da emiss&atilde;o da OC at&eacute; a entrada no estoque: base anterior (19/11/2026) &times; base atual (planilha de 03/12/2026).</p>
+        </div>
+        <div class="log-hero-stats" id="cmpHeroStats"></div>
+      </div>
+
+      <div class="section log-chart-card log-full">
+        <div class="section-header"><span class="section-title">Prazo M&eacute;dio Geral por Vers&atilde;o</span><span class="log-card-hint">Ciclos completos: OC &rarr; NF &rarr; Estoque</span></div>
+        <div class="log-chart-body"><div class="cmp-summary" id="cmpSummary"></div></div>
+      </div>
+
+      <div class="log-kpi-grid cmp-kpi-grid" id="cmpKpis">
+        <button class="log-kpi cmp-kpi cmp-kpi-melhor" type="button" data-cmp-kpi="menor" title="Clique para filtrar os fornecedores que melhoraram a média">
+          <span class="log-kpi-label">Melhoraram a m&eacute;dia</span>
+          <span class="log-kpi-value" data-cmp-kpi-valor id="cmpKpiMelhor">0</span>
+          <span class="log-kpi-sub">Clique para filtrar</span>
+        </button>
+        <button class="log-kpi cmp-kpi cmp-kpi-pior" type="button" data-cmp-kpi="maior" title="Clique para filtrar os fornecedores que pioraram a média">
+          <span class="log-kpi-label">Pioraram a m&eacute;dia</span>
+          <span class="log-kpi-value" data-cmp-kpi-valor id="cmpKpiPior">0</span>
+          <span class="log-kpi-sub">Clique para filtrar</span>
+        </button>
+        <button class="log-kpi cmp-kpi cmp-kpi-estavel" type="button" data-cmp-kpi="estavel" title="Clique para filtrar os fornecedores estáveis ou sem mudança">
+          <span class="log-kpi-label">Est&aacute;veis / sem mudan&ccedil;a</span>
+          <span class="log-kpi-value" data-cmp-kpi-valor id="cmpKpiEstavel">0</span>
+          <span class="log-kpi-sub">Clique para filtrar</span>
+        </button>
+      </div>
+
+      <div class="log-filter-panel cmp-filter-panel">
+        <div class="an-filters">
+          <div class="an-field">
+            <span class="an-field-label">Fornecedor / Marca</span>
+            <select id="cmpFornecedor" aria-label="Filtrar por fornecedor"><option value="">Todos</option></select>
+          </div>
+          <div class="an-field">
+            <span class="an-field-label">Diferen&ccedil;a</span>
+            <select id="cmpDiff" aria-label="Filtrar por diferen&ccedil;a">
+              <option value="">Todas</option>
+              <option value="maior">Prazo maior (atual &gt; anterior)</option>
+              <option value="menor">Prazo menor (atual &lt; anterior)</option>
+              <option value="estavel">Est&aacute;vel</option>
+            </select>
+          </div>
+          <div class="an-field">
+            <span class="an-field-label">Prazo m&eacute;dio</span>
+            <select id="cmpMediaCol" aria-label="Coluna do prazo m&eacute;dio">
+              <option value="atual">Vers&atilde;o atual</option>
+              <option value="anterior">Vers&atilde;o anterior</option>
+              <option value="ambos">Ambas as vers&otilde;es</option>
+            </select>
+          </div>
+          <div class="an-field">
+            <span class="an-field-label">Faixa (dias &uacute;teis)</span>
+            <div class="an-pair"><input type="number" id="cmpMinMedia" min="0" step="0.1" placeholder="m&iacute;n" aria-label="Prazo m&eacute;dio m&iacute;nimo"><span>&rarr;</span><input type="number" id="cmpMaxMedia" min="0" step="0.1" placeholder="m&aacute;x" aria-label="Prazo m&eacute;dio m&aacute;ximo"></div>
+          </div>
+          <div class="an-field">
+            <span class="an-field-label">Ordenar por</span>
+            <select id="cmpOrdenar" aria-label="Ordenar por">
+              <option value="fornecedor">Fornecedor / Marca</option>
+              <option value="anteriorN">Registros anterior</option>
+              <option value="anteriorMedia">Prazo m&eacute;dio anterior</option>
+              <option value="atualN">Registros atual</option>
+              <option value="atualMedia">Prazo m&eacute;dio atual</option>
+              <option value="diff">Diferen&ccedil;a</option>
+            </select>
+          </div>
+          <div class="an-field">
+            <span class="an-field-label">Ordem</span>
+            <select id="cmpOrdem" aria-label="Ordem da ordena&ccedil;&atilde;o">
+              <option value="asc">Crescente / menor</option>
+              <option value="desc">Decrescente / maior</option>
+            </select>
+          </div>
+        </div>
+        <div class="log-filter-actions">
+          <button class="clear-btn" id="cmpClearFilters" type="button">Limpar filtros</button>
+          <span class="log-result-count" id="cmpResultCount"></span>
+        </div>
+      </div>
+
+      <div class="section log-chart-card log-full">
+        <div class="section-header"><span class="section-title">Comparativo por Fornecedor / Marca</span><span class="log-card-hint">Clique no cabe&ccedil;alho para ordenar &middot; m&eacute;dia de dias &uacute;teis em cada vers&atilde;o</span></div>
+        <div class="log-chart-body">
+          <div class="an-table-wrap">
+            <table class="an-table cmp-table">
+              <thead>
+                <tr>
+                  <th data-cmp-sort="fornecedor">Fornecedor / Marca<span class="cmp-sort-ind" data-ind>↕</span></th>
+                  <th data-cmp-sort="anteriorN">Registros anterior<span class="cmp-sort-ind" data-ind>↕</span></th>
+                  <th data-cmp-sort="anteriorMedia">Prazo m&eacute;dio anterior<span class="cmp-sort-ind" data-ind>↕</span></th>
+                  <th data-cmp-sort="atualN">Registros atual<span class="cmp-sort-ind" data-ind>↕</span></th>
+                  <th data-cmp-sort="atualMedia">Prazo m&eacute;dio atual<span class="cmp-sort-ind" data-ind>↕</span></th>
+                  <th data-cmp-sort="diff">Diferen&ccedil;a<span class="cmp-sort-ind" data-ind>↕</span></th>
+                </tr>
+              </thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -2279,6 +2427,7 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
 <script src="campanhas-data.js"></script>
 <script src="crossdocking-data.js"></script>
 <script src="crossdocking-prazos-data.js"></script>
+<script src="crossdocking-prazos-anterior-data.js"></script>
 <script src="crossdocking-config.js"></script>
 <script src="foco-comercial-data.js"></script>
 <script>
@@ -3856,6 +4005,190 @@ initCampaigns();
 </script>
 
 <script>
+/* ===================== COMPARATIVO DE PRAZOS (VERSÃO ANTERIOR × ATUAL) ===================== */
+(function(){
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  const pld=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d);};
+  const dayDiff=(a,b)=>{const s=pld(b),e=pld(a);let n=0,d=new Date(s);d.setDate(d.getDate()+1);while(d<=e){const w=d.getDay();if(w!==0&&w!==6)n++;d.setDate(d.getDate()+1);}return n;};
+  const fmt2=v=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const VERSAO_ATUAL='Planilha de 03/12/2026';
+  const anterior=window.crossDockingPrazosAnterior||{descricao:'Base anterior',geral:{},marcas:{}};
+  const base=typeof crossDockingPrazosData!=='undefined'?crossDockingPrazosData:[];
+
+  let linhas=[],bindFeito=false;
+
+  function agregar(linhas){
+    const todos=[],marcas=new Map();
+    linhas.forEach(r=>{
+      if(!(r.dataOc&&r.dataNf&&r.dataEstoque))return;
+      const a=dayDiff(r.dataNf,r.dataOc),b=dayDiff(r.dataEstoque,r.dataNf),t=dayDiff(r.dataEstoque,r.dataOc);
+      if(a<0||b<0||t>30)return;
+      todos.push(t);
+      const k=r.marca||r.logo||r.fornecedor||'—';
+      if(!marcas.has(k))marcas.set(k,{n:0,soma:0,fornecedor:r.fornecedor||'',logo:r.logo||''});
+      const g=marcas.get(k);g.n++;g.soma+=t;
+    });
+    const map={};
+    marcas.forEach((g,k)=>{map[k]={n:g.n,media:g.soma/g.n,fornecedor:g.fornecedor,logo:g.logo};});
+    return {geral:{n:todos.length,media:todos.length?todos.reduce((s,v)=>s+v,0)/todos.length:null},marcas:map};
+  }
+  function diff(a,b){return (a==null||b==null)?null:b-a;}
+  function badge(d){
+    if(d==null)return '<span class="cmp-delta neutral">sem comparativo</span>';
+    const tipo=Math.abs(d)<0.005?'neutral':(d>0?'bad':'good');
+    const texto=tipo==='neutral'?'estável':(d>0?'prazo maior':'prazo menor');
+    return '<span class="cmp-delta '+tipo+'">'+(tipo==='bad'?'+':'')+fmt2(d)+' du · '+texto+'</span>';
+  }
+  function linha(label,sub,media,n,destaque){
+    return '<div class="cmp-row'+(destaque?' cmp-row-highlight':'')+'"><div class="cmp-row-label">'+esc(label)+'<small>'+esc(sub)+'</small></div><div class="cmp-row-value">'+(media==null?'–':fmt2(media)+'<small>dias úteis</small>')+'</div><span class="cmp-delta neutral">'+n+' registros</span></div>';
+  }
+
+  function montarLinhas(atual){
+    const am=anterior.marcas||{},cm=atual.marcas||{};
+    return [...new Set([...Object.keys(am),...Object.keys(cm)])].map(k=>{
+      const aa=am[k]||{},cc=cm[k]||{};
+      return {
+        chave:k,fornecedor:aa.fornecedor||cc.fornecedor||k,logo:cc.logo||aa.logo||'',
+        anteriorN:aa.n==null?null:aa.n,anteriorMedia:aa.media==null?null:aa.media,
+        atualN:cc.n==null?null:cc.n,atualMedia:cc.media==null?null:cc.media,
+        diff:diff(aa.media,cc.media)
+      };
+    });
+  }
+  function el(id){return document.getElementById(id);}
+  function filtrar(){
+    const f=String(el('cmpFornecedor')?.value||'').toLowerCase().trim();
+    const dif=el('cmpDiff')?.value||'';
+    const col=el('cmpMediaCol')?.value||'atual';
+    const vMin=el('cmpMinMedia')?.value, vMax=el('cmpMaxMedia')?.value;
+    const min=vMin===''||vMin==null?null:Number(vMin), max=vMax===''||vMax==null?null:Number(vMax);
+    return linhas.filter(r=>{
+      if(f&&r.chave.toLowerCase().indexOf(f)<0&&r.fornecedor.toLowerCase().indexOf(f)<0)return false;
+      if(dif==='maior'&&!(r.diff!=null&&r.diff>0.005))return false;
+      if(dif==='menor'&&!(r.diff!=null&&r.diff< -0.005))return false;
+      if(dif==='estavel'&&!(r.diff!=null&&Math.abs(r.diff)<=0.005))return false;
+      const medias=col==='anterior'?[r.anteriorMedia]:col==='ambos'?[r.anteriorMedia,r.atualMedia]:[r.atualMedia];
+      if((min!=null||max!=null)&&!medias.some(v=>v!=null&&(min==null||v>=min)&&(max==null||v<=max)))return false;
+      return true;
+    });
+  }
+  function ordenar(rows){
+    const chave=el('cmpOrdenar')?.value||'fornecedor',ordem=el('cmpOrdem')?.value||'asc';
+    return rows.slice().sort((a,b)=>{
+      const va=chave==='fornecedor'?a.chave:a[chave],vb=chave==='fornecedor'?b.chave:b[chave];
+      if(va==null&&vb==null)return 0;
+      if(va==null)return 1;
+      if(vb==null)return -1;
+      const cmp=typeof va==='string'?String(va).localeCompare(String(vb),'pt-BR'):Number(va)-Number(vb);
+      return ordem==='asc'?cmp:-cmp;
+    });
+  }
+  function linhaTabela(r){
+    const logo=r.logo?'<img src="logos-marcas/'+encodeURI(r.logo)+'" alt="'+esc(r.chave)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="cmp-fornecedor-iniciais">'+esc(r.chave.substring(0,4))+'</span>';
+    return '<tr><td><div class="cmp-fornecedor" title="'+esc(r.fornecedor)+'"><span class="cmp-fornecedor-logo">'+logo+'</span><span class="cmp-fornecedor-nome"><b>'+esc(r.chave)+'</b><small>'+esc(r.fornecedor)+'</small></span></div></td>'
+      +'<td class="cmp-num">'+(r.anteriorN==null?'–':r.anteriorN)+'</td>'
+      +'<td class="cmp-num">'+(r.anteriorMedia==null?'–':fmt2(r.anteriorMedia))+'</td>'
+      +'<td class="cmp-num">'+(r.atualN==null?'–':r.atualN)+'</td>'
+      +'<td class="cmp-num">'+(r.atualMedia==null?'–':fmt2(r.atualMedia))+'</td>'
+      +'<td>'+badge(r.diff)+'</td></tr>';
+  }
+  function indicadores(){
+    const chave=el('cmpOrdenar')?.value||'fornecedor',ordem=el('cmpOrdem')?.value||'asc';
+    document.querySelectorAll('[data-cmp-sort]').forEach(th=>{
+      const ativo=th.dataset.cmpSort===chave;
+      th.classList.toggle('sorted',ativo);
+      th.setAttribute('aria-sort',ativo?(ordem==='asc'?'ascending':'descending'):'none');
+      const ind=th.querySelector('[data-ind]');
+      if(ind)ind.textContent=ativo?(ordem==='asc'?'▲':'▼'):'↕';
+    });
+  }
+  function atualizarKpis(){
+    const conta={menor:0,maior:0,estavel:0};
+    linhas.forEach(r=>{
+      if(r.diff==null||Math.abs(r.diff)<=0.005)conta.estavel++;
+      else if(r.diff<0)conta.menor++;
+      else conta.maior++;
+    });
+    const ativo=el('cmpDiff')?.value||'';
+    document.querySelectorAll('[data-cmp-kpi]').forEach(b=>{
+      const k=b.dataset.cmpKpi;
+      b.classList.toggle('ativo',!!ativo&&k===ativo);
+      const v=b.querySelector('[data-cmp-kpi-valor]');
+      if(v)v.textContent=conta[k];
+    });
+  }
+  function aplicar(){
+    const rows=ordenar(filtrar());
+    const body=el('cmpBody');
+    if(body)body.innerHTML=rows.length?rows.map(linhaTabela).join(''):'<tr><td colspan="6"><div class="log-empty">Nenhum fornecedor para os filtros selecionados.</div></td></tr>';
+    const rc=el('cmpResultCount');
+    if(rc)rc.textContent=rows.length+' de '+linhas.length+' fornecedores';
+    indicadores();
+    atualizarKpis();
+  }
+  function bind(){
+    if(bindFeito)return;
+    bindFeito=true;
+    [['cmpFornecedor','change'],['cmpDiff','change'],['cmpMediaCol','change'],['cmpMinMedia','input'],['cmpMaxMedia','input'],['cmpOrdenar','change'],['cmpOrdem','change']].forEach(([id,ev])=>{
+      const node=el(id);
+      if(!node)return;
+      if(ev==='input')node.oninput=aplicar;else node.onchange=aplicar;
+    });
+    const clr=el('cmpClearFilters');
+    if(clr)clr.onclick=()=>{
+      [['cmpFornecedor',''],['cmpDiff',''],['cmpMediaCol','atual'],['cmpMinMedia',''],['cmpMaxMedia',''],['cmpOrdenar','fornecedor'],['cmpOrdem','asc']].forEach(([id,v])=>{const node=el(id);if(node)node.value=v;});
+      aplicar();
+    };
+    document.querySelectorAll('[data-cmp-sort]').forEach(th=>{
+      th.onclick=()=>{
+        const k=th.dataset.cmpSort,sel=el('cmpOrdenar'),ord=el('cmpOrdem');
+        if(sel&&sel.value===k){if(ord)ord.value=ord.value==='asc'?'desc':'asc';}
+        else{if(sel)sel.value=k;if(ord)ord.value=(k==='fornecedor'?'asc':'desc');}
+        aplicar();
+      };
+    });
+    document.querySelectorAll('[data-cmp-kpi]').forEach(b=>{
+      b.onclick=()=>{
+        const sel=el('cmpDiff');
+        if(!sel)return;
+        sel.value=sel.value===b.dataset.cmpKpi?'':b.dataset.cmpKpi;
+        aplicar();
+      };
+    });
+  }
+  function render(){
+    const atual=agregar(base),a=anterior.geral||{},c=atual.geral;
+    const d=diff(a.media,c.media);
+    const hs=el('cmpHeroStats');
+    if(hs)hs.innerHTML=[
+      {v:fmt2(a.media)+'<small> du</small>',l:'MÉDIA ANTERIOR'},
+      {v:fmt2(c.media)+'<small> du</small>',l:'MÉDIA ATUAL'},
+      {v:d==null?'–':(d>0?'+':'')+fmt2(d)+'<small> du</small>',l:'VARIAÇÃO'}
+    ].map(x=>'<div class="log-hero-stat"><div class="log-hs-value">'+x.v+'</div><div class="log-hs-label">'+x.l+'</div></div>').join('');
+
+    const sm=el('cmpSummary');
+    if(sm)sm.innerHTML=
+      linha('Versão anterior',anterior.descricao,a.media,a.n,false)+
+      linha('Versão atual',VERSAO_ATUAL,c.media,c.n,true)+
+      '<div class="cmp-row cmp-row-highlight"><div class="cmp-row-label">Diferença entre versões<small>atual menos anterior</small></div><div class="cmp-row-value">'+(d==null?'–':(d>0?'+':'')+fmt2(d)+'<small>dias úteis</small>')+'</div>'+badge(d)+'</div>';
+
+    linhas=montarLinhas(atual);
+    const sel=el('cmpFornecedor');
+    if(sel){
+      const atualSel=sel.value;
+      const chaves=[...new Set(linhas.map(r=>r.chave))].sort((x,y)=>String(x).localeCompare(String(y),'pt-BR'));
+      sel.innerHTML='<option value="">Todos</option>'+chaves.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('');
+      sel.value=chaves.indexOf(atualSel)>=0?atualSel:'';
+    }
+    bind();
+    aplicar();
+  }
+  window.cxdRenderComparativo=render;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+})();
+</script>
+
+<script>
 /* ===================== DESEMPENHO LOGÍSTICO DOS FORNECEDORES ===================== */
 (function(){
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
@@ -4537,6 +4870,7 @@ initCampaigns();
       if(btn.dataset.cxdTab==='logistico'){renderLogistico();}
       else if(btn.dataset.cxdTab==='geral'){renderVisaoGeral();}
       else if(btn.dataset.cxdTab==='analise'){if(typeof window.cxdRenderAnalise==='function') window.cxdRenderAnalise();}
+      else if(btn.dataset.cxdTab==='comparativo'){if(typeof window.cxdRenderComparativo==='function') window.cxdRenderComparativo();}
     }));
     document.getElementById('logClearSuppliers').addEventListener('click',()=>{selected=new Set();renderLogistico();});
     document.getElementById('logClearFilters').addEventListener('click',clearAllFilters);
