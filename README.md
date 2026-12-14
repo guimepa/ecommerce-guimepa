@@ -48,6 +48,27 @@ Ao gerar um novo arquivo:
 3. Para `descontoMarketplace` (campanhas) use número; a string `"por sku"` é aceita mas impede somas.
 4. Para `canal` use o mesmo nome já existente — as grafias alternativas são reunidas em `canais-data.js`.
 
+### Planilha-base do Google Sheets (Marketplaces e Ações)
+
+A fonte oficial é a planilha "Atividades" do Google Sheets:
+https://docs.google.com/spreadsheets/d/1tOq-12bwqbtDS0OCpWUj6NAk4cnMe_nEE2AOlqryDfY/edit?usp=sharing
+
+Como o portal é estático e a planilha é privada, ela é mantida como base por exports CSV locais na pasta
+`BASE GOOGLE SHEETS/`:
+
+```
+python tools/update-painel-base.py
+```
+
+| CSV exportado | Aba do Google Sheets | Arquivo gerado |
+|---|---|---|
+| `Ações.csv` | Ações | `acoes-data.js` |
+| `MARKETPLACES V2.csv` | MARKETPLACES V2 | `marketplaces-data.js` |
+
+Para atualizar, exporte as abas em CSV, substitua os arquivos da pasta e rode o comando. Na aba
+MARKETPLACES V2 são consideradas as lojas com status **ATIVO** ou **IMPLANTANDO**. As fotos do SAC ficam
+em `logos-equipe/` (incluindo `guilherme.png`).
+
 ## Cross Docking
 
 Sub-abas do módulo:
