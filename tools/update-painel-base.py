@@ -80,7 +80,7 @@ CAMPOS_MP = [
     "localEstoque", "funcionamentoEstoque", "sac", "politicaCancelamento",
     "politicaFrete", "politicaRepasse", "disparoRepasse", "comissaoFrete",
     "portador", "slaSac", "atendimentoSac", "cnpj", "cotaSku",
-    "plataformaCotacao", "canalIntelipost", "idLoja", "validaXml",
+    "plataformaCotacao", "canalIntelipost", "idLoja", "validaXml", "podeAlterarCep",
 ]
 
 
@@ -151,6 +151,9 @@ def gerar_marketplaces(linhas):
         item = {"ordem": len(registros) + 1, "image": IMAGENS.get(canal, "")}
         for idx, campo in COLunas_MP.items():
             item[campo] = cells[idx]
+        # Coluna X: quando o canal valida o XML da NF para atualizar o status,
+        # o CEP do pedido não pode ser alterado antes do faturamento.
+        item["podeAlterarCep"] = "STATUS ALTERA POR XML" not in item["validaXml"].upper()
         item = {c: item[c] for c in CAMPOS_MP}
         registros.append(item)
 

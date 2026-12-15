@@ -1116,5 +1116,6 @@ const acoesData = [
   {"data": "2026-11-12", "acao": "ADICIONAL 3 DU NORDESTE - PA, AC, RO, TO - PRAZO BLACK FRIDAY 2026 - RPJ - TODOS OS CANAIS 18/11/2026 até 04/12/2026", "local": "INTELIPOST", "setor": "Transportadoras", "responsavel": "Igor"},
   {"data": "2026-11-23", "acao": "ATUALIZADO URL WEBHOOK INTELIPOST HARDNESS - DE: HTTP - PARA: HTTPS", "local": "INTELIPOST", "setor": "Transportadoras", "responsavel": "Lucas"},
   {"data": "2026-12-02", "acao": "AUMENTO IPV VONDER 10%", "local": "HARDNESS", "setor": "Preços", "responsavel": "Jone"},
-  {"data": "2026-12-02", "acao": "AUMENTO IPV BRITANIA 10%", "local": "HARDNESS", "setor": "Preços", "responsavel": "Jone"}
+  {"data": "2026-12-02", "acao": "AUMENTO IPV BRITANIA 10%", "local": "HARDNESS", "setor": "Preços", "responsavel": "Jone"},
+  {"data": "2026-12-14", "acao": "EXCLUSÃO ITENS DE TABELAS INUTILIZAVEIS - PR", "local": "HARDNESS", "setor": "Preços", "responsavel": "Jone"}
 ];

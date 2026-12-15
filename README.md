@@ -69,6 +69,10 @@ Para atualizar, exporte as abas em CSV, substitua os arquivos da pasta e rode o 
 MARKETPLACES V2 são consideradas as lojas com status **ATIVO** ou **IMPLANTANDO**. As fotos do SAC ficam
 em `logos-equipe/` (incluindo `guilherme.png`).
 
+O campo `podeAlterarCep` é derivado da **coluna X** (`VALIDA XML SISTEMICO?`): quando o valor é
+`STATUS ALTERA POR XML`, o canal não permite alterar o CEP antes do faturamento. Nesses casos o card
+exibe um alerta em destaque e o painel oferece o filtro **"Pode alterar CEP antes do faturamento?"**.
+
 ## Cross Docking
 
 Sub-abas do módulo:

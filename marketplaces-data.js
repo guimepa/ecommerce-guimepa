@@ -23,7 +23,8 @@ const marketplacesData = [
     "plataformaCotacao": "X",
     "canalIntelipost": "X",
     "idLoja": "A2U2MIP3BHAN9S",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 2,
@@ -49,7 +50,8 @@ const marketplacesData = [
     "plataformaCotacao": "LeroyMerlin",
     "canalIntelipost": "Vazio",
     "idLoja": "2338",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 3,
@@ -75,7 +77,8 @@ const marketplacesData = [
     "plataformaCotacao": "anymarket",
     "canalIntelipost": "SHOPPING_LIVELO",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 4,
@@ -101,7 +104,8 @@ const marketplacesData = [
     "plataformaCotacao": "",
     "canalIntelipost": "",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 5,
@@ -127,7 +131,8 @@ const marketplacesData = [
     "plataformaCotacao": "",
     "canalIntelipost": "",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 6,
@@ -153,7 +158,8 @@ const marketplacesData = [
     "plataformaCotacao": "integracommerce",
     "canalIntelipost": "Vazio",
     "idLoja": "",
-    "validaXml": "STATUS ALTERA POR XML"
+    "validaXml": "STATUS ALTERA POR XML",
+    "podeAlterarCep": false
   },
   {
     "ordem": 7,
@@ -179,7 +185,8 @@ const marketplacesData = [
     "plataformaCotacao": "anymarket",
     "canalIntelipost": "MERCADO_LIVRE",
     "idLoja": "206824173",
-    "validaXml": "QUANDO MERCADO ENVIOS"
+    "validaXml": "QUANDO MERCADO ENVIOS",
+    "podeAlterarCep": true
   },
   {
     "ordem": 8,
@@ -205,7 +212,8 @@ const marketplacesData = [
     "plataformaCotacao": "X",
     "canalIntelipost": "X",
     "idLoja": "1399336189",
-    "validaXml": "QUANDO MERCADO ENVIOS"
+    "validaXml": "QUANDO MERCADO ENVIOS",
+    "podeAlterarCep": true
   },
   {
     "ordem": 9,
@@ -231,7 +239,8 @@ const marketplacesData = [
     "plataformaCotacao": "",
     "canalIntelipost": "",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 10,
@@ -257,7 +266,8 @@ const marketplacesData = [
     "plataformaCotacao": "Shopee",
     "canalIntelipost": "Vazio",
     "idLoja": "11304810760",
-    "validaXml": "STATUS ALTERA POR XML"
+    "validaXml": "STATUS ALTERA POR XML",
+    "podeAlterarCep": false
   },
   {
     "ordem": 11,
@@ -283,7 +293,8 @@ const marketplacesData = [
     "plataformaCotacao": "anymarket",
     "canalIntelipost": "SHOPHUB",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 12,
@@ -309,7 +320,8 @@ const marketplacesData = [
     "plataformaCotacao": "anymarket",
     "canalIntelipost": "Shopify",
     "idLoja": "",
-    "validaXml": "Não validam"
+    "validaXml": "Não validam",
+    "podeAlterarCep": true
   },
   {
     "ordem": 13,
@@ -335,7 +347,8 @@ const marketplacesData = [
     "plataformaCotacao": "X",
     "canalIntelipost": "X",
     "idLoja": "",
-    "validaXml": "STATUS ALTERA POR XML"
+    "validaXml": "STATUS ALTERA POR XML",
+    "podeAlterarCep": false
   },
   {
     "ordem": 14,
@@ -361,7 +374,8 @@ const marketplacesData = [
     "plataformaCotacao": "webconinental",
     "canalIntelipost": "Vazio",
     "idLoja": "2721",
-    "validaXml": "Não validam"
+    "validaXml": "STATUS ALTERA POR XML",
+    "podeAlterarCep": false
   },
   {
     "ordem": 15,
@@ -387,7 +401,8 @@ const marketplacesData = [
     "plataformaCotacao": "X",
     "canalIntelipost": "X",
     "idLoja": "635517740347822",
-    "validaXml": "STATUS ALTERA POR XML"
+    "validaXml": "STATUS ALTERA POR XML",
+    "podeAlterarCep": false
   },
   {
     "ordem": 16,
@@ -413,6 +428,7 @@ const marketplacesData = [
     "plataformaCotacao": "",
     "canalIntelipost": "",
     "idLoja": "4456356",
-    "validaXml": ""
+    "validaXml": "",
+    "podeAlterarCep": true
   }
 ];
