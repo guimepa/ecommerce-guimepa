@@ -3060,12 +3060,13 @@ function renderMarketplaceChannelButtons(){
   root.querySelectorAll('[data-channel-filter]').forEach(btn=>btn.addEventListener('click',()=>applyMarketplaceChannelFilter(btn.dataset.channelFilter)));
 }
 function setAllMarketplaces(checked){activeMarketplaceChannel=checked?'all':'';selectedMarketplaces=new Set(checked?marketplacesData.map(x=>x.canal):[]);refreshMarketplaceDashboard();}
-function applyMarketplaceChannelFilter(id){const filter=marketplaceChannelFilters.find(item=>item.id===id);if(!filter)return;activeMarketplaceChannel=id;selectedMarketplaces=new Set(filter.channels===null?marketplacesData.map(x=>x.canal):filter.channels.filter(c=>marketplacesData.some(x=>x.canal===c)));refreshMarketplaceDashboard();}
+function applyMarketplaceChannelFilter(id){if(id==='all'){clearMarketplaceFilters();return;}const filter=marketplaceChannelFilters.find(item=>item.id===id);if(!filter)return;activeMarketplaceChannel=id;selectedMarketplaces=new Set(filter.channels===null?marketplacesData.map(x=>x.canal):filter.channels.filter(c=>marketplacesData.some(x=>x.canal===c)));refreshMarketplaceDashboard();}
 function clearMarketplaceFilters(){
   selectedMarketplaces=new Set(marketplacesData.map(item=>item.canal));
   selectedMarketplaceSac.clear();
   selectedMarketplaceBilling.clear();
   activeMarketplaceStock='';
+  const stockSelect=document.getElementById('marketplaceStockFilter');if(stockSelect)stockSelect.value='';
   activeMarketplaceCep='';
   const cepSelect=document.getElementById('marketplaceCepFilter');if(cepSelect)cepSelect.value='';
   activeMarketplaceChannel='all';
