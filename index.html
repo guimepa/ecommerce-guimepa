@@ -902,6 +902,19 @@
   @media(max-width:1000px){.crossdocking-filter-track{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,50px)}}
   @media(max-width:700px){.crossdocking-main{padding:14px 12px 30px}.crossdocking-hero{align-items:flex-start;flex-direction:column;padding:18px}.crossdocking-summary{justify-content:flex-start}.crossdocking-filter-bar{align-items:stretch;flex-direction:column}.crossdocking-clear-filter{width:100%}.crossdocking-filter-track{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,48px)}.crossdocking-logo-filter{height:48px}.crossdocking-grid{grid-template-columns:1fr}.crossdocking-card-head{min-height:96px}.crossdocking-logo-box img{max-width:170px;max-height:58px}}
 
+  /* ===== Cross Docking: seleção por empresa (coluna P) ===== */
+  .cxd-empresa-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:9px 14px;background:#fff;border:1px solid var(--app-line);border-radius:14px;box-shadow:var(--app-shadow)}
+  .cxd-empresa-label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:#0f172a}
+  .cxd-empresa-buttons{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .cxd-empresa-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:5px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#334155;font:800 11px 'Roboto',sans-serif;cursor:pointer;transition:.16s}
+  .cxd-empresa-btn:hover{background:#f1f5f9;border-color:#93c5fd}
+  .cxd-empresa-btn.active{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8;box-shadow:0 2px 10px rgba(29,78,216,.12)}
+  .cxd-empresa-btn img{width:30px;height:30px;object-fit:contain;flex:0 0 auto}
+  .cxd-empresa-btn small{font-size:9px;font-weight:850;color:#64748b;background:#f1f5f9;border-radius:999px;padding:3px 7px}
+  .cxd-empresa-btn.active small{background:#dbeafe;color:#1d4ed8}
+  .cxd-empresa-count{margin-left:auto;font-size:11px;font-weight:750;color:#64748b;white-space:nowrap}
+  @media(max-width:720px){.cxd-empresa-bar{padding:9px 11px}.cxd-empresa-buttons{width:100%}.cxd-empresa-count{margin-left:0;width:100%}}
+
   /* ===== Cross Docking: abas internas (Visão Geral / Desempenho Logístico) ===== */
   .cxd-subtabs{display:flex;gap:8px;margin:0 0 16px;padding:6px;background:#fff;border:1px solid var(--app-line);border-radius:14px;width:max-content;box-shadow:var(--app-shadow)}
   .cxd-subtab{border:0;background:transparent;color:#52677d;font:800 12px 'Roboto',sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.16s}
@@ -1719,6 +1732,7 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
           <div class="marketplace-billing-filter"><span class="marketplace-billing-label">Faturamento</span><div class="marketplace-billing-buttons" id="marketplaceBillingButtons"></div></div>
           <div class="marketplace-stock-filter"><label class="marketplace-stock-label" for="marketplaceStockFilter">Locais de Estoque</label><select class="marketplace-stock-select" id="marketplaceStockFilter"></select></div>
           <div class="marketplace-stock-filter"><label class="marketplace-stock-label" for="marketplaceCepFilter">Pode alterar CEP antes do faturamento?</label><select class="marketplace-stock-select" id="marketplaceCepFilter"><option value="">Todos</option><option value="sim">Sim &mdash; pode alterar</option><option value="nao">N&atilde;o &mdash; valida XML da NF</option></select></div>
+          <div class="marketplace-stock-filter"><label class="marketplace-stock-label" for="marketplaceRepasseFilter">Pol&iacute;tica de repasse</label><select class="marketplace-stock-select" id="marketplaceRepasseFilter"></select></div>
           <div class="marketplace-filter" id="marketplaceFilter">
             <span class="marketplace-filter-label">Filtrar lojas</span>
             <button class="marketplace-filter-button" id="marketplaceFilterButton" type="button"><span id="marketplaceFilterText">Todas as lojas</span><span>▼</span></button>
@@ -1898,6 +1912,11 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
 
 <section id="dashboard-crossdocking" class="dashboard-panel">
   <div class="crossdocking-main">
+    <div class="cxd-empresa-bar" role="tablist" aria-label="Empresas do Cross Docking">
+      <span class="cxd-empresa-label">Empresa</span>
+      <div class="cxd-empresa-buttons" id="cxdEmpresaButtons"></div>
+      <span class="cxd-empresa-count" id="cxdEmpresaCount"></span>
+    </div>
     <div class="cxd-subtabs" role="tablist" aria-label="Seções de Cross Docking">
       <button class="cxd-subtab active" type="button" data-cxd-tab="geral" role="tab" aria-selected="true">Visão Geral</button>
       <button class="cxd-subtab" type="button" data-cxd-tab="logistico" role="tab" aria-selected="false">Desempenho Logístico</button>
@@ -2050,7 +2069,7 @@ body{background:var(--app-page);color:var(--app-text);min-height:100vh;padding:0
         <div class="log-hero-copy">
           <div class="log-eyebrow">Logística &bull; Comparativo de Versões</div>
           <h2>Comparativo de Prazos</h2>
-          <p>Prazo m&eacute;dio em dias &uacute;teis da emiss&atilde;o da OC at&eacute; a entrada no estoque: base anterior (19/11/2026) &times; base atual (planilha de 03/12/2026).</p>
+          <p>Prazo m&eacute;dio em dias &uacute;teis da emiss&atilde;o da OC at&eacute; a entrada no estoque: base anterior (19/11/2026) &times; base atual (planilha de 23/12/2026).</p>
         </div>
         <div class="log-hero-stats" id="cmpHeroStats"></div>
       </div>
@@ -2926,6 +2945,7 @@ let selectedMarketplaceSac=new Set();       // vazio = todos
 let selectedMarketplaceBilling=new Set();   // vazio = todos
 let activeMarketplaceStock='';              // vazio = todos
 let activeMarketplaceCep='';                // vazio = todos | sim | nao
+let activeMarketplaceRepasse='';            // vazio = todos
 let activeMarketplaceChannel='all';
 
 function marketplaceLogoFile(item){
@@ -2943,7 +2963,7 @@ function tryMarketplaceLogoPath(img){
   img.onerror=null;img.style.display='none';const fallback=img.nextElementSibling;if(fallback?.classList.contains('marketplace-logo-fallback'))fallback.style.display='flex';
 }
 function marketplaceLogoPath(item){return 'logos-marketplaces/'+marketplaceLogoFile(item);}
-function mpField(label,value,highlight=false){const missing=mpMissing(value);return '<div class="marketplace-field"><div class="marketplace-field-label">'+mpEscape(label)+'</div><div class="marketplace-field-value'+(missing?' missing':'')+'">'+(highlight&&!missing?'<span class="marketplace-highlight">'+mpEscape(value)+'</span>':mpEscape(value||'Não informado'))+'</div></div>';}
+function mpField(label,value,highlight=false,extraClass=''){const missing=mpMissing(value);return '<div class="marketplace-field'+(extraClass?' '+extraClass:'')+'"><div class="marketplace-field-label">'+mpEscape(label)+'</div><div class="marketplace-field-value'+(missing?' missing':'')+'">'+(highlight&&!missing?'<span class="marketplace-highlight">'+mpEscape(value)+'</span>':mpEscape(value||'Não informado'))+'</div></div>';}
 function countBy(values){return values.reduce((acc,v)=>{v=mpNorm(v);acc[v]=(acc[v]||0)+1;return acc;},{});}
 function mpPodeAlterarCep(item){return item.podeAlterarCep===true||String(item.podeAlterarCep||'').toUpperCase()==='SIM';}
 function mpMatches(item,exclude=''){
@@ -2952,6 +2972,7 @@ function mpMatches(item,exclude=''){
   if(exclude!=='billing'&&selectedMarketplaceBilling.size&&!selectedMarketplaceBilling.has(mpNorm(item.faturamento)))return false;
   if(exclude!=='stock'&&activeMarketplaceStock&&mpNorm(item.localEstoque)!==activeMarketplaceStock)return false;
   if(exclude!=='cep'&&activeMarketplaceCep&&(activeMarketplaceCep==='sim')!==mpPodeAlterarCep(item))return false;
+  if(exclude!=='repasse'&&activeMarketplaceRepasse&&mpNorm(item.politicaRepasse)!==activeMarketplaceRepasse)return false;
   return true;
 }
 function getVisibleMarketplaces(){return marketplacesData.filter(item=>mpMatches(item));}
@@ -3014,6 +3035,13 @@ function renderMarketplaceStockFilter(){
   select.innerHTML='<option value="">Todos os locais ('+Object.values(counts).reduce((a,b)=>a+b,0)+')</option>'+marketplaceStockOptions.map(v=>'<option value="'+mpEscape(v)+'">'+mpEscape(v)+' ('+(counts[v]||0)+')</option>').join('');
   select.value=current;
 }
+function renderMarketplaceRepasseFilter(){
+  const select=document.getElementById('marketplaceRepasseFilter');if(!select)return;
+  const counts=facetCounts('politicaRepasse','repasse');
+  const opcoes=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,'pt-BR'));
+  select.innerHTML='<option value="">Todas as políticas ('+Object.values(counts).reduce((a,b)=>a+b,0)+')</option>'+opcoes.map(v=>'<option value="'+mpEscape(v)+'">'+mpEscape(v)+' ('+counts[v]+')</option>').join('');
+  select.value=opcoes.includes(activeMarketplaceRepasse)?activeMarketplaceRepasse:'';
+}
 function renderMarketplaceFilter(){
   const counts=facetCounts('canal','store');
   const options=[...marketplacesData].sort((a,b)=>(a.ordem||999)-(b.ordem||999));
@@ -3048,7 +3076,7 @@ function renderMarketplaceCards(rows=getVisibleMarketplaces()){
   const visible=[...rows].sort((a,b)=>{const am=/^MELI /.test(a.canal),bm=/^MELI /.test(b.canal);if(am&&bm)return(orderPriority[a.canal]||99)-(orderPriority[b.canal]||99);return(a.ordem||999)-(b.ordem||999);});
   document.getElementById('marketplacesResultCount').textContent=visible.length+' de '+marketplacesData.length+' lojas exibidas';
   if(!visible.length){document.getElementById('marketplaceCards').innerHTML='<div class="marketplace-empty">Nenhuma loja corresponde à combinação de filtros. Remova um filtro para ampliar os resultados.</div>';return;}
-  document.getElementById('marketplaceCards').innerHTML=visible.map(item=>'<article class="marketplace-card"><header class="marketplace-card-header"><div class="marketplace-logo-box"><img src="'+mpEscape(marketplaceLogoPath(item))+'" data-logo="'+mpEscape(marketplaceLogoFile(item))+'" data-logo-attempt="0" alt="Logo '+mpEscape(item.canal)+'" onerror="tryMarketplaceLogoPath(this)"><span class="marketplace-logo-fallback">'+mpInitials(item.canal)+'</span></div><div><div class="marketplace-name">'+mpEscape(item.canal)+(String(item.status||'').trim().toUpperCase()&&String(item.status).trim().toUpperCase()!=='ATIVO'?'<span class="marketplace-status-badge">'+mpEscape(item.status)+'</span>':'')+'</div><div class="marketplace-store"><span class="marketplace-store-detail"><span class="marketplace-store-label">Loja</span><strong class="marketplace-store-value">'+mpEscape(item.nomeLoja)+'</strong></span><span class="marketplace-store-detail"><span class="marketplace-store-label">Faturamento</span><strong class="marketplace-store-value">'+mpEscape(item.faturamento)+'</strong></span></div></div><div class="marketplace-header-actions"><button class="marketplace-important-links-btn" type="button" data-marketplace-links="'+mpEscape(item.canal)+'">Links Importantes</button><span class="marketplace-order">#'+String(item.ordem).padStart(2,'0')+'</span></div></header><div class="marketplace-card-body">'+(mpPodeAlterarCep(item)?'':'<div class="marketplace-cep-alert"><span>⚠</span><div><strong>Não alterar CEP do pedido antes do faturamento.</strong> Este canal valida o XML da NF para atualizar o status do pedido; se estiver divergente da plataforma, o pedido não é atualizado.</div></div>')+'<section class="marketplace-info-group"><div class="marketplace-group-title">Operação e estoque</div>'+mpField('Comissão base',item.comissaoBase,true)+mpField('Local do estoque',item.localEstoque,true)+mpField('Funcionamento do estoque',item.funcionamentoEstoque)+mpField('Política de frete',item.politicaFrete)+'</section><section class="marketplace-info-group"><div class="marketplace-group-title">Atendimento</div>'+(item.sac&&String(item.sac).trim()?mpField('Responsável SAC',item.sac,true):'')+mpField('SLA SAC',item.slaSac)+mpField('Atendimento SAC',item.atendimentoSac)+'</section><section class="marketplace-info-group"><div class="marketplace-group-title">Financeiro</div>'+mpField('CNPJ',item.cnpj,true)+mpField('Política de cancelamento',item.politicaCancelamento,true)+mpField('Portador',item.portador)+mpField('Comissão sobre frete?',item.comissaoFrete)+mpField('Política de repasse',item.politicaRepasse)+mpField('Disparo do repasse',item.disparoRepasse)+'</section><section class="marketplace-info-group"><div class="marketplace-group-title">Integrações</div>'+mpField('ID da loja',item.idLoja,true)+mpField('Cota por SKU?',item.cotaSku)+mpField('Plataforma de cotação',item.plataformaCotacao)+mpField('Canal na Intelipost',item.canalIntelipost)+mpField('Valida XML sistêmico?',item.validaXml)+mpField('Pode alterar CEP?',mpPodeAlterarCep(item)?'SIM':'NÃO',true)+'</section></div></article>').join('');
+  document.getElementById('marketplaceCards').innerHTML=visible.map(item=>'<article class="marketplace-card"><header class="marketplace-card-header"><div class="marketplace-logo-box"><img src="'+mpEscape(marketplaceLogoPath(item))+'" data-logo="'+mpEscape(marketplaceLogoFile(item))+'" data-logo-attempt="0" alt="Logo '+mpEscape(item.canal)+'" onerror="tryMarketplaceLogoPath(this)"><span class="marketplace-logo-fallback">'+mpInitials(item.canal)+'</span></div><div><div class="marketplace-name">'+mpEscape(item.canal)+(String(item.status||'').trim().toUpperCase()&&String(item.status).trim().toUpperCase()!=='ATIVO'?'<span class="marketplace-status-badge">'+mpEscape(item.status)+'</span>':'')+'</div><div class="marketplace-store"><span class="marketplace-store-detail"><span class="marketplace-store-label">Loja</span><strong class="marketplace-store-value">'+mpEscape(item.nomeLoja)+'</strong></span><span class="marketplace-store-detail"><span class="marketplace-store-label">Faturamento</span><strong class="marketplace-store-value">'+mpEscape(item.faturamento)+'</strong></span></div></div><div class="marketplace-header-actions"><button class="marketplace-important-links-btn" type="button" data-marketplace-links="'+mpEscape(item.canal)+'">Links Importantes</button><span class="marketplace-order">#'+String(item.ordem).padStart(2,'0')+'</span></div></header><div class="marketplace-card-body">'+(mpPodeAlterarCep(item)?'':'<div class="marketplace-cep-alert"><span>⚠</span><div><strong>Não alterar CEP do pedido antes do faturamento.</strong> Este canal valida o XML da NF para atualizar o status do pedido; se estiver divergente da plataforma, o pedido não é atualizado.</div></div>')+'<section class="marketplace-info-group marketplace-group-operacao"><div class="marketplace-group-title">Operação e estoque</div>'+mpField('Comissão base',item.comissaoBase,true)+mpField('Local do estoque',item.localEstoque,true)+mpField('Funcionamento do estoque',item.funcionamentoEstoque)+mpField('Política de frete',item.politicaFrete)+'</section><section class="marketplace-info-group marketplace-group-atendimento"><div class="marketplace-group-title">Atendimento</div>'+(item.sac&&String(item.sac).trim()?mpField('Responsável SAC',item.sac,true):'')+mpField('SLA SAC',item.slaSac)+mpField('Atendimento SAC',item.atendimentoSac)+'</section><section class="marketplace-info-group marketplace-group-financeiro"><div class="marketplace-group-title">Financeiro</div>'+mpField('CNPJ',item.cnpj,true)+mpField('Política de cancelamento',item.politicaCancelamento,true)+mpField('Portador',item.portador)+mpField('Comissão sobre frete?',item.comissaoFrete)+mpField('Política de repasse',item.politicaRepasse,false,'marketplace-field-repasse')+mpField('Disparo do repasse',item.disparoRepasse)+'</section><section class="marketplace-info-group marketplace-group-integracoes"><div class="marketplace-group-title">Integrações</div>'+mpField('ID da loja',item.idLoja,true)+mpField('Cota por SKU?',item.cotaSku)+mpField('Plataforma de cotação',item.plataformaCotacao)+mpField('Canal na Intelipost',item.canalIntelipost)+mpField('Valida XML sistêmico?',item.validaXml)+mpField('Pode alterar CEP?',mpPodeAlterarCep(item)?'SIM':'NÃO',true)+'</section></div></article>').join('');
   document.querySelectorAll('[data-marketplace-links]').forEach(btn=>btn.addEventListener('click',()=>openMarketplaceLinks(btn.dataset.marketplaceLinks)));
 }
 
@@ -3056,7 +3084,7 @@ const marketplaceChannelFilters = canaisData;
 function renderMarketplaceChannelButtons(){
   const root=document.getElementById('marketplaceChannelButtons');
   const candidateRows=marketplacesData.filter(item=>mpMatches(item,'store'));
-  root.innerHTML=marketplaceChannelFilters.map(item=>{const count=item.channels===null?candidateRows.length:candidateRows.filter(row=>item.channels.includes(row.canal)).length;if(count===0&&item.id!=='all')return '';const content=item.logo?'<img src="logos-marketplaces/'+mpEscape(item.logo)+'" data-logo="'+mpEscape(item.logo)+'" data-logo-attempt="0" alt="'+mpEscape(item.label)+'" onerror="tryMarketplaceLogoPath(this)">':'<span>'+mpEscape(item.label)+'</span>';return '<button class="clear-btn marketplace-logo-filter-btn'+(item.id==='all'?' marketplace-all-btn':'')+(activeMarketplaceChannel===item.id?' active':'')+'" type="button" data-channel-filter="'+mpEscape(item.id)+'" title="'+mpEscape(item.label)+' — '+count+'" aria-label="Filtrar '+mpEscape(item.label)+'" style="--channel-color:'+item.color+'">'+content+'<span class="mp-channel-count">'+count+'</span></button>';}).join('');
+  root.innerHTML=marketplaceChannelFilters.map(item=>{const count=item.channels===null?candidateRows.length:candidateRows.filter(row=>item.channels.includes(row.canal)).length;if(count===0&&item.id!=='all')return '';const content=item.logo?'<img src="logos-marketplaces/'+mpEscape(item.logo)+'" data-logo="'+mpEscape(item.logo)+'" data-logo-attempt="0" alt="'+mpEscape(item.label)+'" onerror="tryMarketplaceLogoPath(this)">':'<span class="mp-channel-label">'+mpEscape(item.label)+'</span>';return '<button class="clear-btn marketplace-logo-filter-btn'+(item.id==='all'?' marketplace-all-btn':'')+(activeMarketplaceChannel===item.id?' active':'')+'" type="button" data-channel-filter="'+mpEscape(item.id)+'" title="'+mpEscape(item.label)+' — '+count+'" aria-label="Filtrar '+mpEscape(item.label)+'" style="--channel-color:'+item.color+'">'+content+'<span class="mp-channel-count">'+count+'</span></button>';}).join('');
   root.querySelectorAll('[data-channel-filter]').forEach(btn=>btn.addEventListener('click',()=>applyMarketplaceChannelFilter(btn.dataset.channelFilter)));
 }
 function setAllMarketplaces(checked){activeMarketplaceChannel=checked?'all':'';selectedMarketplaces=new Set(checked?marketplacesData.map(x=>x.canal):[]);refreshMarketplaceDashboard();}
@@ -3069,18 +3097,21 @@ function clearMarketplaceFilters(){
   const stockSelect=document.getElementById('marketplaceStockFilter');if(stockSelect)stockSelect.value='';
   activeMarketplaceCep='';
   const cepSelect=document.getElementById('marketplaceCepFilter');if(cepSelect)cepSelect.value='';
+  activeMarketplaceRepasse='';
+  const repasseSelect=document.getElementById('marketplaceRepasseFilter');if(repasseSelect)repasseSelect.value='';
   activeMarketplaceChannel='all';
   const menu=document.getElementById('marketplaceFilterMenu');
   if(menu)menu.classList.remove('open');
   refreshMarketplaceDashboard();
 }
-function refreshMarketplaceDashboard(){const rows=getVisibleMarketplaces();renderMarketplaceKPIs(rows);renderMarketplaceSacButtons();renderMarketplaceBillingButtons();renderMarketplaceStockFilter();renderMarketplaceFilter();renderMarketplaceChannelButtons();renderMarketplaceCards(rows);updateMarketplaceFilterText();const clearBtn=document.getElementById('clearMarketplaceFilters');if(clearBtn){const allStoresSelected=selectedMarketplaces.size===marketplacesData.length&&marketplacesData.every(item=>selectedMarketplaces.has(item.canal));clearBtn.disabled=allStoresSelected&&!selectedMarketplaceSac.size&&!selectedMarketplaceBilling.size&&!activeMarketplaceStock&&!activeMarketplaceCep;}}
+function refreshMarketplaceDashboard(){const rows=getVisibleMarketplaces();renderMarketplaceKPIs(rows);renderMarketplaceSacButtons();renderMarketplaceBillingButtons();renderMarketplaceStockFilter();renderMarketplaceRepasseFilter();renderMarketplaceFilter();renderMarketplaceChannelButtons();renderMarketplaceCards(rows);updateMarketplaceFilterText();const clearBtn=document.getElementById('clearMarketplaceFilters');if(clearBtn){const allStoresSelected=selectedMarketplaces.size===marketplacesData.length&&marketplacesData.every(item=>selectedMarketplaces.has(item.canal));clearBtn.disabled=allStoresSelected&&!selectedMarketplaceSac.size&&!selectedMarketplaceBilling.size&&!activeMarketplaceStock&&!activeMarketplaceCep&&!activeMarketplaceRepasse;}}
 function initMarketplacesDashboard(){
   document.getElementById('marketplaceLinksClose').addEventListener('click',closeMarketplaceLinks);
   document.getElementById('marketplaceLinksModal').addEventListener('click',event=>{if(event.target.id==='marketplaceLinksModal')closeMarketplaceLinks();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMarketplaceLinks();});
   const stockSelect=document.getElementById('marketplaceStockFilter');stockSelect.addEventListener('change',()=>{activeMarketplaceStock=stockSelect.value;refreshMarketplaceDashboard();});
   const cepSelect=document.getElementById('marketplaceCepFilter');if(cepSelect)cepSelect.addEventListener('change',()=>{activeMarketplaceCep=cepSelect.value;refreshMarketplaceDashboard();});
+  const repasseSelect=document.getElementById('marketplaceRepasseFilter');if(repasseSelect)repasseSelect.addEventListener('change',()=>{activeMarketplaceRepasse=repasseSelect.value;refreshMarketplaceDashboard();});
   const btn=document.getElementById('marketplaceFilterButton'),menu=document.getElementById('marketplaceFilterMenu');
   btn.addEventListener('click',e=>{e.stopPropagation();menu.classList.toggle('open');});menu.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>menu.classList.remove('open'));
   document.getElementById('marketplaceSelectAll').addEventListener('click',()=>setAllMarketplaces(true));document.getElementById('marketplaceClearAll').addEventListener('click',()=>setAllMarketplaces(false));
@@ -3598,12 +3629,23 @@ initCampaigns();
     return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
   }
 
+  /* ---------- empresa ativa (coluna P da planilha base) ---------- */
+  let empresaAtiva=''; // '' = Todas as empresas
+  window.cxdEmpresa={
+    get:()=>empresaAtiva,
+    base:()=>{
+      const base=typeof crossDockingPrazosData!=='undefined'?crossDockingPrazosData:[];
+      return empresaAtiva?base.filter(r=>String(r.empresa||'GMK8').toUpperCase()===empresaAtiva):base;
+    },
+    set:(v)=>{empresaAtiva=String(v||'').toUpperCase();}
+  };
+
   /* ---------- desempenho real (base Cross Docking Prazos Fornecedor.xlsx) ---------- */
-  let realCache=null;
+  let realCache=null,realCacheEmpresa=null;
   function realRows(){
-    if(realCache) return realCache;
+    if(realCache&&realCacheEmpresa===empresaAtiva) return realCache;
     const out=[];
-    const base=typeof crossDockingPrazosData!=='undefined'?crossDockingPrazosData:[];
+    const base=window.cxdEmpresa.base();
     base.forEach(r=>{
       if(!(r.dataOc&&r.dataNf&&r.dataEstoque)) return;
       const a=dayDiff(r.dataNf,r.dataOc),b=dayDiff(r.dataEstoque,r.dataNf),t=dayDiff(r.dataEstoque,r.dataOc);
@@ -3611,6 +3653,7 @@ initCampaigns();
       out.push({marca:r.marca||'',logo:String(r.logo||'').toLowerCase(),fornecedor:r.fornecedor||'',a,b,t});
     });
     realCache=out;
+    realCacheEmpresa=empresaAtiva;
     return out;
   }
   function realDoFornecedor(fornecedor,image){
@@ -3834,28 +3877,45 @@ initCampaigns();
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
   const dayDiff=cxdCore.dayDiff;
 
-  /* Cada registro ganha os dias úteis de cada etapa (mesma régua do restante do portal). */
-  const registros=crossDockingPrazosData.map(r=>({
-    oc:String(r.oc||''),
-    nf:String(r.nf||''),
-    fornecedor:r.fornecedor||'',
-    marca:r.marca||'',
-    logo:r.logo||'',
-    dataOc:r.dataOc||'',
-    dataNf:r.dataNf||'',
-    dataEstoque:r.dataEstoque||'',
-    diasNf:(r.dataOc&&r.dataNf)?dayDiff(r.dataNf,r.dataOc):null,
-    diasEst:(r.dataNf&&r.dataEstoque)?dayDiff(r.dataEstoque,r.dataNf):null
-  })).map(r=>Object.assign(r,{diasTotal:(r.diasNf!=null&&r.diasEst!=null)?r.diasNf+r.diasEst:null}));
-
-  const marcas=[...new Set(registros.map(r=>r.marca))].filter(Boolean).sort();
-  const fornecedores=[...new Set(registros.map(r=>r.fornecedor))].filter(Boolean).sort();
-  const meta=new Map();
-  registros.forEach(r=>{
-    if(!meta.has(r.marca)) meta.set(r.marca,{marca:r.marca,logo:r.logo,fornecedor:r.fornecedor,count:0});
-    meta.get(r.marca).count++;
-  });
-  const metaOrdenado=[...meta.values()].sort((a,b)=>b.count-a.count);
+  /* Cada registro ganha os dias úteis de cada etapa (mesma régua do restante do portal).
+     Recalculado quando a empresa selecionada muda (coluna P da planilha). */
+  let registros=[],marcas=[],fornecedores=[],meta=new Map(),metaOrdenado=[];
+  function rebuildRegistros(){
+    registros=window.cxdEmpresa.base().map(r=>({
+      oc:String(r.oc||''),
+      nf:String(r.nf||''),
+      fornecedor:r.fornecedor||'',
+      marca:r.marca||'',
+      logo:r.logo||'',
+      dataOc:r.dataOc||'',
+      dataNf:r.dataNf||'',
+      dataEstoque:r.dataEstoque||'',
+      diasNf:(r.dataOc&&r.dataNf)?dayDiff(r.dataNf,r.dataOc):null,
+      diasEst:(r.dataNf&&r.dataEstoque)?dayDiff(r.dataEstoque,r.dataNf):null
+    })).map(r=>Object.assign(r,{diasTotal:(r.diasNf!=null&&r.diasEst!=null)?r.diasNf+r.diasEst:null}));
+    marcas=[...new Set(registros.map(r=>r.marca))].filter(Boolean).sort();
+    fornecedores=[...new Set(registros.map(r=>r.fornecedor))].filter(Boolean).sort();
+    meta=new Map();
+    registros.forEach(r=>{
+      if(!meta.has(r.marca)) meta.set(r.marca,{marca:r.marca,logo:r.logo,fornecedor:r.fornecedor,count:0});
+      meta.get(r.marca).count++;
+    });
+    metaOrdenado=[...meta.values()].sort((a,b)=>b.count-a.count);
+  }
+  function syncAnaliseSelects(){
+    const selF=document.getElementById('anFornecedor'),selM=document.getElementById('anMarca');
+    if(selF){
+      const v=selF.value;
+      selF.innerHTML='<option value="">Todos</option>'+fornecedores.map(f=>'<option value="'+esc(f)+'">'+esc(f)+'</option>').join('');
+      selF.value=fornecedores.includes(v)?v:'';st.fornecedor=selF.value;
+    }
+    if(selM){
+      const v=selM.value;
+      selM.innerHTML='<option value="">Todas</option>'+marcas.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
+      selM.value=marcas.includes(v)?v:'';st.marca=selM.value;
+    }
+    selecionados=new Set([...selecionados].filter(m=>marcas.includes(m)));
+  }
 
   const st={fornecedor:'',marca:'',oc:'',nf:'',deOc:'',ateOc:'',deNf:'',ateNf:'',deEst:'',ateEst:'',minDiasNf:'',maxDiasNf:'',minDiasEst:'',maxDiasEst:''};
   let selecionados=new Set();
@@ -3960,6 +4020,8 @@ initCampaigns();
   }
 
   function render(){
+    rebuildRegistros();
+    syncAnaliseSelects();
     const rows=filtrar();
     renderSupplierFilters();
     renderHeroStats(rows);
@@ -4007,6 +4069,7 @@ initCampaigns();
   }
 
   function init(){
+    rebuildRegistros();
     fillSelects();
     bindFilters();
     render();
@@ -4023,9 +4086,8 @@ initCampaigns();
   const pld=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d);};
   const dayDiff=(a,b)=>{const s=pld(b),e=pld(a);let n=0,d=new Date(s);d.setDate(d.getDate()+1);while(d<=e){const w=d.getDay();if(w!==0&&w!==6)n++;d.setDate(d.getDate()+1);}return n;};
   const fmt2=v=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const VERSAO_ATUAL='Planilha de 03/12/2026';
+  const VERSAO_ATUAL='Planilha de 23/12/2026';
   const anterior=window.crossDockingPrazosAnterior||{descricao:'Base anterior',geral:{},marcas:{}};
-  const base=typeof crossDockingPrazosData!=='undefined'?crossDockingPrazosData:[];
 
   let linhas=[],bindFeito=false;
 
@@ -4169,7 +4231,7 @@ initCampaigns();
     });
   }
   function render(){
-    const atual=agregar(base),a=anterior.geral||{},c=atual.geral;
+    const atual=agregar(window.cxdEmpresa.base()),a=anterior.geral||{},c=atual.geral;
     const d=diff(a.media,c.media);
     const hs=el('cmpHeroStats');
     if(hs)hs.innerHTML=[
@@ -4279,7 +4341,7 @@ initCampaigns();
 
   function initMeta(){
     const map=new Map();
-    crossDockingPrazosData.forEach(r=>{
+    window.cxdEmpresa.base().forEach(r=>{
       const k=keyOf(r);
       if(!map.has(k)) map.set(k,{key:k,logo:r.logo||null,marcas:new Set(),count:0});
       const e=map.get(k); e.count++; e.marcas.add(r.marca||r.fornecedor);
@@ -4288,7 +4350,7 @@ initCampaigns();
   }
 
   function filtered(){
-    return crossDockingPrazosData.filter(r=>{
+    return window.cxdEmpresa.base().filter(r=>{
       if(selected.size && !selected.has(keyOf(r))) return false;
       if(st.oc[0] && r.dataOc && r.dataOc<st.oc[0]) return false;
       if(st.oc[1] && r.dataOc && r.dataOc>st.oc[1]) return false;
@@ -4669,7 +4731,7 @@ initCampaigns();
        de corte configurados entram na Visão Geral para não ficarem de fora da comparação. */
     const conhecidos=new Set(map.keys());
     let extra=1000;
-    crossDockingPrazosData.forEach(r=>{
+    window.cxdEmpresa.base().forEach(r=>{
       const key=realKeyOf(r);
       if(conhecidos.has(key)) return;
       conhecidos.add(key);
@@ -4679,7 +4741,7 @@ initCampaigns();
   }
   function geralRealByLogo(){
     const map=new Map();
-    crossDockingPrazosData.forEach(r=>{
+    window.cxdEmpresa.base().forEach(r=>{
       const k=realKeyOf(r);
       if(!map.has(k)) map.set(k,{logo:r.logo,label:(r.marca||r.fornecedor||logoName(r.logo)),oc:[],nf:[],tot:[],total:0});
       const g=map.get(k);
@@ -4873,9 +4935,41 @@ initCampaigns();
     renderLogistico();
   }
 
+  const CXD_EMPRESAS=[
+    {id:'',label:'Todas as empresas',logo:'logos-empresas/todas.png'},
+    {id:'GMK8',label:'GMK8',logo:'logos-empresas/gmk8.png'},
+    {id:'GMP',label:'GMP',logo:'logos-empresas/gmp.png'},
+    {id:'DELTATOP',label:'Deltatop',logo:'logos-empresas/deltatop.png'},
+    {id:'GUIMEPA SC',label:'Guimepa SC',logo:'logos-empresas/guimepa-sc.png'}
+  ];
+  function renderCxdEmpresas(){
+    const host=document.getElementById('cxdEmpresaButtons');if(!host)return;
+    const atual=window.cxdEmpresa.get();
+    host.innerHTML=CXD_EMPRESAS.map(e=>{
+      const qtd=e.id?crossDockingPrazosData.filter(r=>String(r.empresa||'GMK8').toUpperCase()===e.id).length:crossDockingPrazosData.length;
+      return '<button class="cxd-empresa-btn'+(atual===e.id?' active':'')+'" type="button" data-cxd-empresa="'+esc(e.id)+'" role="tab" aria-selected="'+(atual===e.id)+'"><img src="'+e.logo+'" alt="'+esc(e.label)+'"><span>'+esc(e.label)+'</span><small>'+qtd.toLocaleString('pt-BR')+'</small></button>';
+    }).join('');
+    const cnt=document.getElementById('cxdEmpresaCount');
+    if(cnt)cnt.textContent=window.cxdEmpresa.base().length.toLocaleString('pt-BR')+' registros';
+    host.querySelectorAll('[data-cxd-empresa]').forEach(b=>b.addEventListener('click',()=>{
+      window.cxdEmpresa.set(b.dataset.cxdEmpresa);
+      renderCxdEmpresas();
+      refreshCxdAtivo();
+    }));
+  }
+  function refreshCxdAtivo(){
+    initMeta();
+    const ativo=document.querySelector('.cxd-subtab.active')?.dataset.cxdTab||'geral';
+    if(ativo==='logistico')renderLogistico();
+    else if(ativo==='analise'&&typeof window.cxdRenderAnalise==='function')window.cxdRenderAnalise();
+    else if(ativo==='comparativo'&&typeof window.cxdRenderComparativo==='function')window.cxdRenderComparativo();
+    else renderVisaoGeral();
+  }
+
   function initLogistico(){
     if(typeof crossDockingPrazosData==='undefined') return;
     initMeta();
+    renderCxdEmpresas();
     document.querySelectorAll('.cxd-subtab').forEach(btn=>btn.addEventListener('click',()=>{
       document.querySelectorAll('.cxd-subtab').forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-selected',x===btn?'true':'false');});
       document.querySelectorAll('.cxd-subpanel').forEach(p=>p.classList.toggle('active',p.id==='cxd-panel-'+btn.dataset.cxdTab));
@@ -4901,6 +4995,7 @@ initCampaigns();
     renderLogistico();
   }
   window.cxdRenderGeral=renderVisaoGeral;
+  window.cxdRenderLogistico=renderLogistico;
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initLogistico); else initLogistico();
 })();
 </script>
@@ -5072,4 +5167,58 @@ initCampaigns();
     .crossdocking-summary-bar{justify-content:stretch!important}
     .crossdocking-summary-bar .crossdocking-summary{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   }
+
+  /* ===== Marketplaces: contraste e destaques profissionais ===== */
+  .marketplace-logo-filter-btn .mp-channel-label{
+    font-size:12.5px!important;
+    font-weight:900!important;
+    line-height:1.15;
+    letter-spacing:.01em;
+    text-align:center;
+    padding:0 2px;
+  }
+  .marketplace-name{font-size:18.5px!important;letter-spacing:-.3px}
+  #marketplacesKpiRow .kpi-label,
+  .marketplace-sac-label,
+  .marketplace-billing-label,
+  .marketplace-stock-label,
+  .marketplace-filter-label{
+    color:#0f172a!important;
+    font-weight:900!important;
+    font-size:11px!important;
+    letter-spacing:.07em!important;
+    text-shadow:none!important;
+  }
+  /* Alinhamento em grade dos filtros de Marketplaces (8 controles = 2 linhas de 4) */
+  .marketplaces-toolbar .marketplace-toolbar-filters{
+    display:grid!important;
+    grid-template-columns:minmax(300px,1.4fr) minmax(180px,.8fr) minmax(210px,.9fr) minmax(260px,1.1fr)!important;
+    gap:12px 14px!important;
+    align-items:start!important;
+    padding:12px 16px 14px!important;
+  }
+  .marketplaces-toolbar .marketplace-filter{margin-left:0!important;min-width:0!important;width:100%!important}
+  .marketplaces-toolbar .marketplace-sac-filter,
+  .marketplaces-toolbar .marketplace-billing-filter,
+  .marketplaces-toolbar .marketplace-stock-filter{min-width:0}
+  .marketplaces-toolbar .marketplace-stock-select{width:100%}
+  .marketplaces-toolbar .marketplace-clear-filters{align-self:end!important}
+  .marketplaces-toolbar .marketplaces-count{align-self:end!important;white-space:nowrap}
+  @media(max-width:1200px){.marketplaces-toolbar .marketplace-toolbar-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(max-width:720px){.marketplaces-toolbar .marketplace-toolbar-filters{grid-template-columns:1fr!important}}
+  .marketplace-group-title{font-weight:900!important;letter-spacing:.08em!important}
+  .marketplace-group-operacao .marketplace-group-title{color:#1d4ed8!important}
+  .marketplace-group-atendimento .marketplace-group-title{color:#0f766e!important}
+  .marketplace-group-financeiro .marketplace-group-title{color:#4338ca!important}
+  .marketplace-group-integracoes .marketplace-group-title{color:#334155!important}
+  .marketplace-card .marketplace-field.marketplace-field-repasse{
+    background:#f0fdfa!important;
+    border:1px solid #99f6e4!important;
+    border-left:3px solid #0d9488!important;
+    border-radius:10px!important;
+    padding:8px 9px!important;
+    margin-bottom:9px!important;
+  }
+  .marketplace-card .marketplace-field.marketplace-field-repasse .marketplace-field-label{color:#0f766e!important}
+  .marketplace-card .marketplace-field.marketplace-field-repasse .marketplace-field-value{color:#134e4a!important;font-weight:800}
 </style>

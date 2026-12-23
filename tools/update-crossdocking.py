@@ -2,7 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 Regenera os dados de Cross Docking do portal a partir da planilha
-"Cross Docking Prazos Fornecedor.xlsx".
+"Cross Docking Prazos Fornecedor_ATUALIZADO_23122026_175937.xlsx".
+
+A coluna P ("Empresa") classifica cada registro em GMK8, GMP, DELTATOP ou
+GUIMEPA SC; linhas sem empresa recebem GMK8 como padrão.
 
 Saídas:
   crossdocking-prazos-data.js  -> registros OC/NF/estoque (base da análise)
@@ -35,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_XLSX = os.path.join(
     os.path.dirname(ROOT),
     "Arquivos Excel",
-    "Cross Docking Prazos Fornecedor.xlsx",
+    "Cross Docking Prazos Fornecedor_ATUALIZADO_23122026_175937.xlsx",
 )
 PRAZOS_JS = os.path.join(ROOT, "crossdocking-prazos-data.js")
 CONFIG_JS = os.path.join(ROOT, "crossdocking-data.js")
@@ -67,6 +70,7 @@ MARCA_LOGO = {
     "MAKITA DO BRASIL FERRAMENTAS ELETRICAS LTDA": ("MAKITA", "Makita.png"),
     "METAL TECNICA BOVENAU LTDA": ("BOVENAU", "BOVENAU.png"),
     "METALURGICA TRAPP LTDA": ("TRAPP", "Trapp.png"),
+    "NINJA PARTS COMERCIO VAREJISTA DE PECAS E ACESSORIOS AUTOMOT": ("NINJA PARTS", "ninja.png"),
     "NORDTECH MAQUINAS E MOTORES LTDA": ("NORDTECH MAQUINAS E MOTORES LTDA", "Tekna.png"),
     "O.V.D IMPORTADORA E DISTRIBUIDORA LTDA": ("O.V.D", "Vonder.png"),
     "ROBERT BOSCH LIMITADA": ("BOSCH", "Bosch.png"),
@@ -280,6 +284,11 @@ def build_records(raw):
                 "dataNf": dstr(values[3]),
                 "dataEstoque": dstr(values[4]),
                 "xls": bool(values[14]),
+                "empresa": (
+                    str(values[15]).strip().upper()
+                    if len(values) > 15 and values[15]
+                    else "GMK8"
+                ),
             }
             if fornecedor == TRAMONTINA:
                 row["marca"] = classify_tramontina(row)
@@ -319,7 +328,7 @@ def dedupe_oc_nf(records):
     """
     grupos = defaultdict(list)
     for rec in records:
-        grupos[(rec["oc"], rec["nf"], rec["marca"])].append(rec)
+        grupos[(rec["empresa"], rec["oc"], rec["nf"], rec["marca"])].append(rec)
 
     def score(rec):
         individual = 1 if len(re.findall(r"\d{4,6}", rec["ocRaw"])) <= 1 else 0
@@ -339,7 +348,7 @@ def write_prazos_js(records):
     for rec in records:
         lines.append(
             '  { "oc": %s, "nf": %s, "fornecedor": %s, "marca": %s, "logo": %s, '
-            '"dataOc": %s, "dataNf": %s, "dataEstoque": %s, "xls": %s },'
+            '"dataOc": %s, "dataNf": %s, "dataEstoque": %s, "xls": %s, "empresa": %s },'
             % (
                 json.dumps(rec["oc"], ensure_ascii=False),
                 json.dumps(rec["nf"], ensure_ascii=False),
@@ -350,6 +359,7 @@ def write_prazos_js(records):
                 json.dumps(rec["dataNf"], ensure_ascii=False),
                 json.dumps(rec["dataEstoque"], ensure_ascii=False),
                 "true" if rec["xls"] else "false",
+                json.dumps(rec["empresa"], ensure_ascii=False),
             )
         )
     lines.append("];")

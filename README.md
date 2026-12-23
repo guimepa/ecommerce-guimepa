@@ -93,8 +93,13 @@ também exige a mesma senha.
 ### Atualizar a base do Cross Docking
 
 ```
-python tools/update-crossdocking.py ["caminho\Cross Docking Prazos Fornecedor.xlsx"]
+python tools/update-crossdocking.py ["caminho\Cross Docking Prazos Fornecedor_ATUALIZADO_23122026_175937.xlsx"]
 ```
+
+A **coluna P (`Empresa`)** classifica cada registro em `GMK8`, `GMP`, `DELTATOP` ou `GUIMEPA SC`
+(linhas sem empresa recebem `GMK8`). No painel, a barra de empresas usa as logos de `logos-empresas/`
+e mantém **"Todas as empresas"** como visualização padrão, filtrando Visão Geral, Desempenho Logístico,
+Análise OC e Comparativo de Prazos.
 
 O script lê a planilha (fonte da verdade) e regrava `crossdocking-prazos-data.js`. Em `crossdocking-data.js`
 ele preserva os níveis já configurados, aplica `crossdocking-overrides.json` (se existir) e inclui
