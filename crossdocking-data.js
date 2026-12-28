@@ -425,15 +425,5 @@ const crossDockingData = [
     "operador": "GERAL",
     "preco": null,
     "custo": null
-  },
-  {
-    "ordem": 49,
-    "fornecedor": "NINJA PARTS",
-    "marca": "NINJA PARTS",
-    "image": "ninja.png",
-    "prazo": 1,
-    "operador": "GERAL",
-    "preco": null,
-    "custo": null
   }
 ];

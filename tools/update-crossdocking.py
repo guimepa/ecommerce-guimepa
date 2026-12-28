@@ -70,7 +70,6 @@ MARCA_LOGO = {
     "MAKITA DO BRASIL FERRAMENTAS ELETRICAS LTDA": ("MAKITA", "Makita.png"),
     "METAL TECNICA BOVENAU LTDA": ("BOVENAU", "BOVENAU.png"),
     "METALURGICA TRAPP LTDA": ("TRAPP", "Trapp.png"),
-    "NINJA PARTS COMERCIO VAREJISTA DE PECAS E ACESSORIOS AUTOMOT": ("NINJA PARTS", "ninja.png"),
     "NORDTECH MAQUINAS E MOTORES LTDA": ("NORDTECH MAQUINAS E MOTORES LTDA", "Tekna.png"),
     "O.V.D IMPORTADORA E DISTRIBUIDORA LTDA": ("O.V.D", "Vonder.png"),
     "ROBERT BOSCH LIMITADA": ("BOSCH", "Bosch.png"),
@@ -81,6 +80,10 @@ MARCA_LOGO = {
     "WORKER COMERCIO DE FERRAMENTAS LTDA": ("NEGRAO", "WORKER.png"),
     "WTEC MOVEIS E EQUIPAMENTOS TECNICOS LTDA": ("WTEC MOVEIS E EQUIPAMENTOS TECNICOS LTDA", "PRESTO.png"),
 }
+
+# Fornecedores excluídos a pedido (não entram na base nem nos níveis de corte).
+EXCLUIR_FORNECEDORES = {"NINJA PARTS COMERCIO VAREJISTA DE PECAS E ACESSORIOS AUTOMOT"}
+EXCLUIR_MARCAS = {"NINJA PARTS"}
 
 TRAMONTINA = "TRAMONTINA SUL SA"
 TRAMONTINA_CASA = "TRAMONTINA CASA"
@@ -260,12 +263,17 @@ def read_sheet(xlsx_path):
 def build_records(raw):
     records = []
     nao_resolvidos = {}
+    excluir_norm = {norm_fornecedor(x) for x in EXCLUIR_FORNECEDORES}
     for values in raw:
+        if norm_fornecedor(values[9]) in excluir_norm:
+            continue
         fornecedor = resolve_fornecedor(values[9])
         if not fornecedor:
             nao_resolvidos[norm_fornecedor(values[9])] = (
                 nao_resolvidos.get(norm_fornecedor(values[9]), 0) + 1
             )
+            continue
+        if fornecedor in EXCLUIR_FORNECEDORES:
             continue
         # a planilha consolida várias OCs na mesma NF (separadas por "," ou ".");
         # cada OC vira um registro próprio
@@ -371,11 +379,32 @@ def write_prazos_js(records):
 # ---------------------------------------------------------------------------
 # níveis de corte configurados (crossdocking-data.js)
 # ---------------------------------------------------------------------------
+def janela_dias():
+    """Janela padrão de 90 dias, configurável por variável de ambiente CXD_JANELA_DIAS."""
+    try:
+        return max(1, int(os.environ.get("CXD_JANELA_DIAS", "90")))
+    except ValueError:
+        return 90
+
+
 def supplier_real_stats(records):
-    """Média real de dias úteis (OC -> estoque) por marca."""
+    """Média/P50/P90 reais de dias úteis (OC -> estoque) por marca, na janela padrão.
+
+    Sem cap silencioso de 30 dias: ciclos críticos entram no cálculo. OCs sem
+    dataOc ficam fora da janela (âncora = emissão da OC).
+    """
+    datas_oc = []
+    for rec in records:
+        try:
+            if rec.get("dataOc"):
+                datas_oc.append(datetime.date.fromisoformat(rec["dataOc"]))
+        except ValueError:
+            pass
+    fim = max(datas_oc) if datas_oc else datetime.date.today()
+    inicio = fim - datetime.timedelta(days=janela_dias())
     buckets = defaultdict(list)
     for rec in records:
-        if not (rec["dataOc"] and rec["dataNf"] and rec["dataEstoque"]):
+        if not (rec.get("dataOc") and rec.get("dataNf") and rec.get("dataEstoque")):
             continue
         try:
             d_oc = datetime.date.fromisoformat(rec["dataOc"])
@@ -383,17 +412,21 @@ def supplier_real_stats(records):
             d_es = datetime.date.fromisoformat(rec["dataEstoque"])
         except ValueError:
             continue
+        if not (inicio <= d_oc <= fim):
+            continue
         total = biz_days(d_oc, d_es)
-        if total is None or total < 0 or total > 30:
+        if total is None or total < 0:
             continue
         buckets[rec["marca"]].append(total)
     stats = {}
     for marca, values in buckets.items():
         values.sort()
+        pct = lambda p: values[min(len(values) - 1, max(0, math.ceil(p * len(values)) - 1))]
         stats[marca] = {
             "n": len(values),
             "media": sum(values) / len(values),
-            "p90": values[min(len(values) - 1, int(len(values) * 0.9))],
+            "p50": pct(0.5),
+            "p90": pct(0.9),
         }
     return stats
 
@@ -431,6 +464,13 @@ def update_config_js(records, stats):
         text = fh.read()
     blocks = re.findall(r"\{\s*\"ordem\".*?\n  \}", text, flags=re.S)
     entries = [json.loads(b) for b in blocks]
+    filtradas = [
+        e for e in entries
+        if e.get("marca") not in EXCLUIR_MARCAS
+        and e.get("fornecedor") not in EXCLUIR_FORNECEDORES
+    ]
+    removidas = len(entries) - len(filtradas)
+    entries = filtradas
 
     overrides = {}
     if os.path.exists(OVERRIDES_JSON):
@@ -475,7 +515,7 @@ def update_config_js(records, stats):
         next_order += 1
         added.append((marca, logo, prazo, info is not None))
 
-    if not added and not overrides:
+    if not added and not overrides and not removidas:
         return added, entries
 
     entries.sort(key=lambda e: e["ordem"])

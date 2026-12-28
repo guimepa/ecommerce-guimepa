@@ -69,6 +69,9 @@ Para atualizar, exporte as abas em CSV, substitua os arquivos da pasta e rode o 
 MARKETPLACES V2 são consideradas as lojas com status **ATIVO** ou **IMPLANTANDO**. As fotos do SAC ficam
 em `logos-equipe/` (incluindo `guilherme.png`).
 
+No painel de Marketplaces, o filtro de **Responsáveis SAC** é acionado pelo KPI (lista vertical em ordem
+alfabética, com fotos maiores ao lado do nome); os demais filtros ficam organizados em grade na toolbar.
+
 O campo `podeAlterarCep` é derivado da **coluna X** (`VALIDA XML SISTEMICO?`): quando o valor é
 `STATUS ALTERA POR XML`, o canal não permite alterar o CEP antes do faturamento. Nesses casos o card
 exibe um alerta em destaque e o painel oferece o filtro **"Pode alterar CEP antes do faturamento?"**.
@@ -83,6 +86,32 @@ Sub-abas do módulo:
 | **Análise OC** | Prova real OC → NF → Estoque: número da OC e da NF, datas (dd/mm/aaaa), dias de cada etapa, dias totais e financeiro. Filtros por fornecedor, marca, OC, NF, períodos e faixas de dias. |
 | **Configuração de Prazos** | Níveis de corte (dias) por fornecedor e condição de pagamento, com a média real da base ao lado. |
 | **Desempenho Logístico** | Indicadores de aderência dos fornecedores aos prazos. |
+| **Comparativo de Prazos** | Média/P50/P90 da base anterior e da atual agregadas sobre a **mesma janela**. |
+
+### Janela de análise, modos e métricas
+
+- **Janela padrão: últimos 90 dias** (presets 30 / 60 / 90 / Tudo + datas personalizadas), ancorada por
+  **`dataOc`** (emissão da OC) e aplicada a todas as sub-abas. A escolha fica no `localStorage`
+  (`portalCxdJanelaV1`). O aviso com o intervalo ativo aparece no topo e em cada sub-aba, além de ser
+  incluído no export de configuração. OCs sem `dataOc` ficam fora da janela e são contabilizadas à parte.
+- **Modos de cálculo** (barra abaixo da seleção de empresa, exibidos somente em **Visão Geral** e
+  **Desempenho Logístico**; persistidos em `portalCxdModoV1`):
+  - `[CROSS SEM OCS PENDENTES]` (**verde, padrão**): restringe as médias a ciclos realmente entregues e
+    desativa o bloco de aging.
+  - `[CROSS COM OCS PENDENTES]` (**vermelho**): OCs sem `dataEstoque` entram nas médias com **entrega
+    imputada na data da última atualização dos dados** (apenas para recálculo; datas originais
+    preservadas) e o bloco *OCs em aberto (aging)* permanece visível à parte (`n`, faixas 0-5 / 6-10 /
+    11-20 / >20 du desde `dataOc` até o fim da janela). Por isso a média difere do modo verde
+    (ex.: 5,2 du × 4,0 du na janela padrão).
+- Os filtros de fornecedores de todas as sub-abas são exibidos em **ordem alfabética**.
+- Cálculos e seleção são memoizados (`refDate`, `janelaRange`, `baseFiltrada`, `ciclo`) para responder
+  rapidamente à troca de janela, empresa e modo (~20–30 ms).
+- **Visão Geral** mostra somente os fornecedores disponíveis para a empresa/CNPJ e janela selecionados,
+  no mesmo critério de Desempenho Logístico. **Análise OC** oferece o filtro de recebimento
+  (`Todas` / `OCs RECEBIDAS` / `OCs NÃO RECEBIDAS`).
+- **Sem cap silencioso de 30 dias**: ciclos >30 du entram nas médias e são sinalizados em "críticos (>30 du)".
+- **P90 (sugestão)**: exibido na edição de nível ao lado do prazo configurado, *sem reescrever*
+  automaticamente `crossdocking-data.js`; a alteração continua exigindo senha e registrando histórico.
 
 Edição dos níveis: botão ✎ no cartão → exige a senha (só o hash SHA-256 fica em `crossdocking-config.js`)
 e um **motivo** de até 60 caracteres. Cada alteração grava data/hora, valor anterior, autor e motivo no
@@ -115,6 +144,16 @@ O gerador também trata as imperfeições da planilha:
 - consolida a mesma OC/NF repetida (linha agrupada `49246,49248,49249` + linha individual), mantendo a
   linha individual e evitando contagem dupla na Análise OC;
 - avisa quando falta o arquivo de logo em `logos-marcas/`.
+- calcula as estatísticas de fornecedores novos na janela padrão de 90 dias (`CXD_JANELA_DIAS`)
+  sem cap de 30 dias, mantendo `prazo = ceil(média)` apenas para fornecedores inéditos;
+- exclui `NINJA PARTS` (GUIMEPA SC) da base e dos níveis de corte (`EXCLUIR_FORNECEDORES` /
+  `EXCLUIR_MARCAS`).
+
+Para regerar a base anterior bruta usada pelo Comparativo (commit `9454f7e`):
+
+```
+python tools/update-comparativo-prazos.py
+```
 
 ## Convenções importantes
 
